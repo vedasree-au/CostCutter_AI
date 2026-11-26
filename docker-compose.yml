@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-replace-this-with-a-long-random-secret}
+    volumes:
+      - ./backend:/app
+  frontend:
+    build: ./frontend
+    ports: ["5173:80"]
+    depends_on: [backend]
